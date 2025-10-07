@@ -57,3 +57,36 @@ def test_calculator_repl():
     assert "History saved successfully" in output
     assert "History loaded successfully" in output
     assert "Goodbye!" in output
+
+# Test calculator_repl exceptions
+def test_calculator_repl_exceptions():
+    # Define user inputs
+    inputs = [
+        "add", "cancel",
+        "hello",
+        "load",
+        "save",
+        "exit"
+    ]
+
+    # Capture printed output
+    fake_output = StringIO()
+
+    # Patch required methods
+    with patch("builtins.input", side_effect=inputs), \
+    patch("sys.stdout", fake_output), \
+    patch("app.calculator.Calculator.load_history", side_effect=Exception("Error loading history")), \
+    patch("app.operations.OperationFactory.create_operation") as mock_factory, \
+    patch("app.calculator.Calculator.save_history", side_effect=Exception("Warning: Could not save history")):
+
+        mock_operation = Mock()
+        mock_factory.return_value = mock_operation
+
+        calculator_repl()
+
+    output = fake_output.getvalue()
+
+    assert ("Warning: " in output) or ("Error" in output)
+    assert "Error loading history" in output
+    assert "Unknown command" in output
+    assert "Operation cancelled" in output
