@@ -53,7 +53,7 @@ class Calculation:
         raise OperationError("Negative exponents are not supported.")
     
     @staticmethod
-    def _raise_ivalid_root(x: Decimal, y: Decimal):
+    def _raise_invalid_root(x: Decimal, y: Decimal):
         if y == 0:
             raise OperationError("Zero root is undefined")
         if x < 0:

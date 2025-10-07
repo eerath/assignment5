@@ -23,11 +23,11 @@ def test_subtraction():
 # Test Multiplication
 def test_multiplication():
     calc = Calculation(operation="Multiplication", operand1=Decimal("8"), operand2=Decimal("2"))
-    assert calc.result == Decimal("4")
+    assert calc.result == Decimal("16")
 
 # Test Division
 def test_division():
-    calc = Calculation(operation="Division", operand1=Decimal("8"), operand2=Decimal("0"))
+    calc = Calculation(operation="Division", operand1=Decimal("8"), operand2=Decimal("2"))
     assert calc.result == Decimal("4")
 
 # Test Division by Zero
@@ -38,12 +38,12 @@ def test_division_by_zero():
 # Test Power
 def test_power():
     calc = Calculation(operation="Power", operand1=Decimal("2"), operand2=Decimal("3"))
-    assert calc.resut == Decimal("8")
+    assert calc.result == Decimal("8")
 
 # Test Negative Power
 def test_negative_power():
     with pytest.raises(OperationError, match="Negative exponents are not supported"):
-        Calculation(operation="Power", operand1=Decimal("2"), operand=Decimal("-3"))
+        Calculation(operation="Power", operand1=Decimal("2"), operand2=Decimal("-3"))
 
 # Test Root
 def test_root():
@@ -63,7 +63,7 @@ def test_unknown_operation():
 # Test to Dictionary
 def test_to_dict():
     calc = Calculation(operation="Addition", operand1=Decimal("2"), operand2=Decimal("3"))
-    result_dict = calc.to_dict()
+    result_dict = calc._to_dict()
     assert result_dict ==  {
         "operation": "Addition",
         "operand1": "2",
