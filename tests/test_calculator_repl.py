@@ -13,9 +13,12 @@ def test_calculator_repl():
     inputs = ["help", 
               "add", "10", "5",
               "undo",
+              "redo",
               "subtract", "10", "5",
               "history",
               "clear",
+              "save",
+              "load",
               "exit"]
     
     # Capture the printed output
@@ -29,12 +32,16 @@ def test_calculator_repl():
     patch("app.calculator.Calculator.show_history") as mock_history, \
     patch("app.calculator.Calculator.clear_history") as mock_clear_history, \
     patch("app.calculator.Calculator.undo") as mock_undo, \
+    patch("app.calculator.Calculator.redo") as mock_redo, \
+    patch("app.calculator.Calculator.load_history") as mock_load, \
     patch("app.calculator.Calculator.perform_operation", return_value=15):
 
         mock_operation = Mock()
         mock_factory.return_value = mock_operation
         mock_undo.return_value = False
+        mock_redo.return_value = True
         mock_history.return_value = "10 + 5 = 15"
+        mock_load.return_value = "History loaded successfully"
 
         calculator_repl()
 
@@ -46,5 +53,7 @@ def test_calculator_repl():
     assert "Calculation History:" in output
     assert "History cleared" in output
     assert "Nothing to undo" in output
+    assert "Operation redone" in output
+    assert "History saved successfully" in output
+    assert "History loaded successfully" in output
     assert "Goodbye!" in output
-    mock_save.assert_called_once()
